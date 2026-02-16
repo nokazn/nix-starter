@@ -20,7 +20,7 @@
     {
       devShells.default = pkgs.mkShell {
         packages = with pkgs; [
-          nixpkgs-fmt
+          nixfmt-rfc-style
           dprint
           yamlfmt
           shfmt

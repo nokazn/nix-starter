@@ -19,7 +19,7 @@ fmt-rust *flags:
   cargo fmt {{flags}}
 
 fmt-nix *flags:
-  find . -type f -iname '*.nix' | xargs nixpkgs-fmt {{flags}}
+  find . -type f -iname '*.nix' | xargs nixfmt {{flags}}
 
 lint watch="":
   if [[ "{{watch}}" == "--watch" ]]; then \

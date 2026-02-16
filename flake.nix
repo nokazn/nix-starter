@@ -18,7 +18,7 @@
       {
         devShells.default = with pkgs; pkgs.mkShell {
           buildInputs = [
-            nixpkgs-fmt
+            nixfmt-rfc-style
           ];
         };
       }) // {

@@ -33,7 +33,7 @@
           rustfmt
           rustPackages.clippy
           cargo-watch
-          nixpkgs-fmt
+          nixfmt-rfc-style
           just
         ] ++ lib.optionals stdenv.isDarwin [
           darwin.apple_sdk.frameworks.Security
