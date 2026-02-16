@@ -9,37 +9,44 @@
   };
 
   outputs =
-    { nixpkgs
-    , flake-utils
-    , naersk
-    , ...
-    }: flake-utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = (import nixpkgs) {
-        inherit system;
-      };
-      naersk-lib = pkgs.callPackage naersk { };
-    in
     {
-      name = "rust";
+      nixpkgs,
+      flake-utils,
+      naersk,
+      ...
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = (import nixpkgs) {
+          inherit system;
+        };
+        naersk-lib = pkgs.callPackage naersk { };
+      in
+      {
+        name = "rust";
 
-      devShells.default = with pkgs; pkgs.mkShell {
-        nativeBuildInputs = [
-          pkg-config
-        ];
-        buildInputs = [
-          cargo
-          rustc
-          rustfmt
-          rustPackages.clippy
-          cargo-watch
-          nixfmt-rfc-style
-          just
-        ] ++ lib.optionals stdenv.isDarwin [
-          darwin.apple_sdk.frameworks.Security
-        ];
-      };
+        devShells.default =
+          with pkgs;
+          pkgs.mkShell {
+            nativeBuildInputs = [
+              pkg-config
+            ];
+            buildInputs = [
+              cargo
+              rustc
+              rustfmt
+              rustPackages.clippy
+              cargo-watch
+              nixfmt
+              just
+            ]
+            ++ lib.optionals stdenv.isDarwin [
+              darwin.apple_sdk.frameworks.Security
+            ];
+          };
 
-      packages.default = naersk-lib.buildPackage ./.;
-    });
+        packages.default = naersk-lib.buildPackage ./.;
+      }
+    );
 }

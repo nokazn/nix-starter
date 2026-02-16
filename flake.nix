@@ -7,38 +7,48 @@
   };
 
   outputs =
-    { nixpkgs
-    , flake-utils
-    , ...
-    }: flake-utils.lib.eachDefaultSystem
-      (system:
+    {
+      nixpkgs,
+      flake-utils,
+      ...
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
         pkgs = nixpkgs.legacyPackages.${system};
       in
       {
-        devShells.default = with pkgs; pkgs.mkShell {
-          buildInputs = [
-            nixfmt-rfc-style
-          ];
-        };
-      }) // {
+        devShells.default =
+          with pkgs;
+          pkgs.mkShell {
+            buildInputs = [
+              nixfmt
+            ];
+          };
+      }
+    )
+    // {
       templates =
         let
-          list = map
-            ({ path, ... }@value: {
-              inherit value;
-              name = baseNameOf path;
-            })
-            [
-              {
-                path = ./rust;
-                description = "Rust minimum starter";
-              }
-              {
-                path = ./formatters;
-                description = "With common formatters";
-              }
-            ];
+          list =
+            map
+              (
+                { path, ... }@value:
+                {
+                  inherit value;
+                  name = baseNameOf path;
+                }
+              )
+              [
+                {
+                  path = ./rust;
+                  description = "Rust minimum starter";
+                }
+                {
+                  path = ./formatters;
+                  description = "With common formatters";
+                }
+              ];
         in
         builtins.listToAttrs list;
     };
