@@ -3,10 +3,12 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@tsconfig/recommended": "^1.0.6"
+    "@tsconfig/recommended": "^1.0.14",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0"
   },
-  "packageManager": "pnpm@9.3.0+sha256.e1f9e8d1a16607a46dd3c158b5f7a7dc7945501d1c6222d454d63d033d1d918f",
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
   "engines": {
-    "node": ">=20"
+    "node": ">=26"
   }
 }

@@ -8,31 +8,34 @@
   };
 
   outputs =
-    { nixpkgs
-    , flake-utils
-    , ...
-    }: flake-utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = import nixpkgs {
-        inherit system;
-      };
-    in
     {
-      devShells.default = pkgs.mkShell {
-        packages = with pkgs; [
-          nixpkgs-fmt
-          dprint
-          yamlfmt
-          treefmt
-          just
-          nodejs
-          corepack
-          biome
-        ];
+      nixpkgs,
+      flake-utils,
+      ...
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+        };
+      in
+      {
+        devShells.default = pkgs.mkShell {
+          packages = with pkgs; [
+            nixfmt
+            dprint
+            yamlfmt
+            treefmt
+            just
+            nodejs
+            corepack
+          ];
 
-        shellHook = ''
-          pnpm i
-        '';
-      };
-    });
+          shellHook = ''
+            pnpm i
+          '';
+        };
+      }
+    );
 }
