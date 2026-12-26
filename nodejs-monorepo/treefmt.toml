@@ -5,19 +5,24 @@ command = "nixfmt"
 options = []
 includes = ["*.nix"]
 excludes = []
-[formatter.dprint]
-command = "dprint"
-options = ["fmt"]
-includes = ["*.json", "*.md", "*.toml"]
-
-[formatter.yaml]
-command = "yamlfmt"
-options = []
-includes = ["*.yaml", "*.yml"]
-excludes = ["pnpm-lock.yaml"]
 
 [formatter.oxfmt]
 command = "pnpm"
 options = ["exec", "oxfmt"]
-includes = ["*.js", "*.jsx", "*.mjs", "*.mjsx", "*.ts", "*.tsx", "*.mts", "*.mtsx"]
-excludes = []
+includes = [
+  "*.js",
+  "*.jsx",
+  "*.mjs",
+  "*.mjsx",
+  "*.ts",
+  "*.tsx",
+  "*.mts",
+  "*.mtsx",
+  "*.json",
+  "*.jsonc",
+  "*.md",
+  "*.toml",
+  "*.yaml",
+  "*.yml",
+]
+excludes = ["pnpm-lock.yaml"]

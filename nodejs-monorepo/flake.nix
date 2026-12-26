@@ -24,8 +24,6 @@
         devShells.default = pkgs.mkShell {
           packages = with pkgs; [
             nixfmt
-            dprint
-            yamlfmt
             treefmt
             just
             nodejs
