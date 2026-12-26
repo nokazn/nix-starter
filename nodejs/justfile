@@ -5,7 +5,7 @@ format-fix:
   treefmt
 
 check:
-  pnpm exec oxlint ./packages
+  pnpm exec oxlint
 
 check-fix:
-  pnpm exec oxlint --fix ./packages
+  pnpm exec oxlint --fix

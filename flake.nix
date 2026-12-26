@@ -48,6 +48,10 @@
                   path = ./formatters;
                   description = "With common formatters";
                 }
+                {
+                  path = ./nodejs;
+                  description = "Node.js starter for single-package and monorepo projects";
+                }
               ];
         in
         builtins.listToAttrs list;

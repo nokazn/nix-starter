@@ -1,5 +1,5 @@
 {
-  "name": "nodejs-monorepo",
+  "name": "nodejs",
   "private": true,
   "type": "module",
   "devDependencies": {
