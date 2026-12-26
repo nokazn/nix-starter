@@ -8,8 +8,10 @@ pre-push:
   parallel: true
   jobs:
     - name: lint
-      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      only:
+        - run: git ls-files | grep -qE '\.[cm]?[jt]sx?$'
       run: just check
     - name: type-check
-      glob: "*.{ts,tsx,mts,cts}"
+      only:
+        - run: git ls-files | grep -qE '\.[cm]?tsx?$'
       run: just type-check
