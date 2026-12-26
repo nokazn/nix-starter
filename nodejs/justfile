@@ -9,3 +9,6 @@ check:
 
 check-fix:
   pnpm exec oxlint --fix
+
+type-check:
+  pnpm exec tsc --noEmit
