@@ -26,12 +26,16 @@
             nixfmt
             treefmt
             just
+            lefthook
             nodejs
             corepack
           ];
 
           shellHook = ''
             pnpm i
+            if [ -e .git ]; then
+              lefthook install
+            fi
           '';
         };
       }

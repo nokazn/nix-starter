@@ -1,0 +1,15 @@
+pre-commit:
+  jobs:
+    - name: format
+      run: treefmt {staged_files}
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: lint
+      glob: "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}"
+      run: just check
+    - name: type-check
+      glob: "*.{ts,tsx,mts,cts}"
+      run: just type-check
