@@ -186,16 +186,19 @@ importers:
   .:
     devDependencies:
       '@tsconfig/recommended':
-        specifier: ^1.0.14
+        specifier: 1.0.14
         version: 1.0.14
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
       oxfmt:
-        specifier: ^0.83.0
+        specifier: 0.83.0
         version: 0.83.0
       oxlint:
-        specifier: ^1.98.0
+        specifier: 1.98.0
         version: 1.98.0
       typescript:
-        specifier: ^7.1.2
+        specifier: 7.1.2
         version: 7.1.2
 
 packages:
@@ -447,6 +450,9 @@ packages:
   '@tsconfig/recommended@1.0.14':
     resolution: {integrity: sha512-iYgWhyVNgsxXiflM97anZ6sVmKTmcMSCL9x7RutV7owLOb8b+hmLPtmd6wqeKvvkaWa4Zx4eOWfn56Fc2KMHrA==}
 
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
+
   '@typescript/typescript-aix-ppc64@7.1.2':
     resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
     engines: {node: '>=16.20.0'}
@@ -611,6 +617,9 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
 snapshots:
 
   '@oxfmt/binding-android-arm-eabi@0.83.0':
@@ -728,6 +737,10 @@ snapshots:
     optional: true
 
   '@tsconfig/recommended@1.0.14': {}
+
+  '@types/node@26.6.12':
+    dependencies:
+      undici-types: 8.9.0
 
   '@typescript/typescript-aix-ppc64@7.1.2':
     optional: true
@@ -863,3 +876,5 @@ snapshots:
       '@typescript/typescript-sunos-x64': 7.1.2
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
+
+  undici-types@8.9.0: {}
