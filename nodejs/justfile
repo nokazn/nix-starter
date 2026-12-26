@@ -5,7 +5,7 @@ format-fix:
   treefmt
 
 check:
-  biome check ./packages
+  pnpm exec oxlint
 
 check-fix:
-  biome check ./packages --apply
+  pnpm exec oxlint --fix

@@ -40,9 +40,6 @@
               cargo-watch
               nixfmt
               just
-            ]
-            ++ lib.optionals stdenv.isDarwin [
-              darwin.apple_sdk.frameworks.Security
             ];
           };
 
