@@ -1,3 +1,5 @@
+tree-root-file = "treefmt.toml"
+
 [formatter.nix]
 command = "nixfmt"
 options = []
